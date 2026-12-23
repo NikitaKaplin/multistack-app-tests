@@ -41,5 +41,96 @@ public class LoginTests {
 
     }
 
-}
+    @Test
+    void smallPasswordTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+
+        $("[data-testid=login-input]").setValue("user1");
+        $("[data-testid=password-input]").setValue("small").pressEnter();
+
+        $("[data-testid=error-message]").shouldBe(text("Password must be at least 6 characters"));
+
+    }
+
+    @Test
+    void wrongLoginTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+
+        $("[data-testid=login-input]").setValue("WRONGLOGIN");
+        $("[data-testid=password-input]").setValue("password1").pressEnter();
+
+        $("[data-testid=error-message]").shouldBe(text("Wrong login or password"));
+
+    }
+
+    @Test
+    void missingLoginTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+
+        $("[data-testid=password-input]").setValue("password1").pressEnter().pressEnter();
+
+        $("[data-testid=error-message]").shouldBe(text("Login is required (minimum 3 characters)"));
+
+    }
+
+
+    @Test
+    void smallLoginTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+
+        $("[data-testid=login-input]").setValue("us");
+        $("[data-testid=password-input]").setValue("password1").pressEnter();
+
+        $("[data-testid=error-message]").shouldBe(text("Login must be at least 3 characters"));
+
+    }
+
+    @Test
+    void missingLoginAndPasswordTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+
+        $("[data-testid=submit-button]").click();
+
+        $("[data-testid=error-message]").shouldBe(text("Login and password are required (minimum 3 and 6 characters)"));
+
+    }
+
+    @Test
+    void bigLoginTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+
+        $("[data-testid=login-input]").setValue("useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser");
+        $("[data-testid=password-input]").setValue("password1").pressEnter();
+
+        $("[data-testid=error-message]").shouldBe(text("username размер должен находиться в диапазоне от 3 до 64"));
+
+    }
+
+    @Test
+    void bigPasswordTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+
+        $("[data-testid=login-input]").setValue("user1");
+        $("[data-testid=password-input]").setValue("password1password1password1password1password1password1" +
+                "password1password1password1password1password1password1password1password1password1word1password1password1" +
+                "password1password1password1password1password1password1password1password1password1password1").pressEnter();
+
+        $("[data-testid=error-message]").shouldBe(text("password размер должен находиться в диапазоне от 6 до 128"));
+
+    }
+
+    @Test
+    void bigLoginAndPasswordTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+
+        $("[data-testid=login-input]").setValue("useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser");
+        $("[data-testid=password-input]").setValue("password1password1password1password1password1password1" +
+                "password1password1password1password1password1password1password1password1password1word1password1password1" +
+                "password1password1password1password1password1password1password1password1password1password1").pressEnter();
+
+        $("[data-testid=error-message]").shouldBe(text("username размер должен находиться в диапазоне от 3 до 64; " +
+                "password размер должен находиться в диапазоне от 6 до 128"));
+
+    }
+    }
 
