@@ -128,8 +128,9 @@ public class LoginTests {
                 "password1password1password1password1password1password1password1password1password1word1password1password1" +
                 "password1password1password1password1password1password1password1password1password1password1").pressEnter();
 
-        $("[data-testid=error-message]").shouldBe(text("username размер должен находиться в диапазоне от 3 до 64; " +
-                "password размер должен находиться в диапазоне от 6 до 128"));
+        $("[data-testid=error-message]")
+                .shouldBe(text("username размер должен находиться в диапазоне от 3 до 64"))
+                .shouldBe(text("password размер должен находиться в диапазоне от 6 до 128"));
 
     }
     }
